@@ -1,0 +1,4 @@
+SEED: 1777883567
+1000000, shuffled, global_average_insertion_sort, 483903
+1000000, shuffled, global_average_insertion_sort, 483903
+bench_patterns_bench: benchmarks/patterns/bench.cpp:107: int main(): Assertion `std::is_sorted(std::begin(collection), std::end(collection))' failed.

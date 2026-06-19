@@ -1,0 +1,128 @@
+/*
+ * Copyright (c) 2016-2025 Morwenn
+ * SPDX-License-Identifier: MIT
+ */
+#ifndef CPPSORT_FWD_H_
+#define CPPSORT_FWD_H_
+
+////////////////////////////////////////////////////////////
+// Headers
+////////////////////////////////////////////////////////////
+#include <chrono>
+#include <cstddef>
+
+namespace cppsort
+{
+    // This header contains forward declarations for every
+    // sorter and sorter adapter in the library, which helps
+    // to specialize some of the adapters or to provide
+    // information about some sorters without actually having
+    // to include the whole thing
+
+    ////////////////////////////////////////////////////////////
+    // Sorters
+
+    struct adaptive_shivers_sorter;
+    struct adaptive_insertion_2way_sorter;
+    struct bcis_sorter;
+    struct binary_insertion_sorter;
+    struct bmis_sorter;
+    struct cartesian_tree_sorter;
+    struct cbis_sorter;
+    struct ck_sorter;
+    struct counting_sorter;
+    template<int D>
+    struct d_ary_heap_sorter;
+    struct float_spread_sorter;
+    template<typename BufferProvider>
+    struct grail_sorter;
+    struct heap_sorter;
+    struct histogram_sorter;
+    struct insertion_sorter;
+    struct integer_spread_sorter;
+    struct eis_sorter;
+    struct enhanced_bidirectional_insertion_sorter;
+    struct fast_insertion_sorter;
+    struct learned_sorter;
+    struct library_sorter;
+    struct mel_sorter;
+    struct merge_insertion_sorter;
+    struct merge_sorter;
+    struct pdq_sorter;
+    struct poplar_sorter;
+    struct quick_merge_sorter;
+    struct quick_sorter;
+    struct selection_sorter;
+    struct shell_sorter;
+    struct ska_sorter;
+    struct slab_sorter;
+    struct smooth_sorter;
+    struct spin_sorter;
+    struct splay_sorter;
+    struct spread_sorter;
+    struct std_sorter;
+    struct string_spread_sorter;
+    struct tim_sorter;
+    template<typename BufferProvider>
+    struct wiki_sorter;
+
+    ////////////////////////////////////////////////////////////
+    // Fixed-size sorters
+
+    template<std::size_t N>
+    struct low_comparisons_sorter;
+    template<std::size_t N>
+    struct low_moves_sorter;
+    template<std::size_t N>
+    struct merge_exchange_network_sorter;
+    template<std::size_t N>
+    struct odd_even_merge_network_sorter;
+    template<std::size_t N>
+    struct sorting_network_sorter;
+
+    ////////////////////////////////////////////////////////////
+    // Sorter adapters
+
+    template<typename Sorter>
+    struct container_aware_adapter;
+    template<typename Sorter>
+    struct drop_merge_adapter;
+    template<typename... Sorters>
+    struct hybrid_adapter;
+    template<typename Sorter>
+    struct indirect_adapter;
+    template<typename Sorter>
+    struct out_of_place_adapter;
+    template<typename Sorter>
+    struct schwartz_adapter;
+    template<typename Sorter>
+    struct self_sort_adapter;
+    template<template<std::size_t> typename FixedSizeSorter, typename Indices>
+    struct small_array_adapter;
+    template<typename Sorter>
+    struct split_adapter;
+    template<typename Sorter>
+    struct stable_adapter;
+    template<typename Sorter>
+    struct verge_adapter;
+
+    ////////////////////////////////////////////////////////////
+    // Metrics
+
+    namespace metrics
+    {
+        template<typename Sorter, typename CountType=std::size_t>
+        struct comparisons;
+        template<typename Sorter, typename CountType=std::size_t>
+        struct moves;
+        template<typename Sorter, typename CountType=std::size_t>
+        struct projections;
+        template<
+            typename Sorter,
+            typename DurationType = typename std::chrono::steady_clock::duration
+        >
+        struct running_time;
+    }
+}
+
+#endif // CPPSORT_FWD_H_
